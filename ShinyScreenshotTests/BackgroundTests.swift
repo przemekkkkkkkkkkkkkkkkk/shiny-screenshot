@@ -55,6 +55,21 @@ struct BackgroundTests {
         #expect(s.annotations.count == 1)
     }
 
+    @Test func narrowerBackgroundsShowTheShotBigger() {
+        let s = styled(CGSize(width: 1440, height: 900), CGRect(x: 0, y: 0, width: 1200, height: 800))
+        s.style.padding = 80
+        s.style.ratio = .portrait
+        var scales: [CGFloat] = []
+        for w in BackgroundWidth.allCases {
+            s.backgroundWidth = w
+            scales.append(s.onPreview(.zero).scale)
+        }
+        #expect(scales == scales.sorted() && Set(scales).count == scales.count)
+        // A platform size still holds.
+        s.style.platform = .instagram
+        #expect(abs(s.canvas.width / s.canvas.height - 1080 / 1350) < 0.01)
+    }
+
     @Test func canvasAddsPaddingThenWidensToTheRatio() {
         let s = styled(CGSize(width: 1440, height: 900), CGRect(x: 100, y: 100, width: 600, height: 400))
         for ratio in Ratio.allCases {

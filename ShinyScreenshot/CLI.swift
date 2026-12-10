@@ -168,6 +168,7 @@ enum CLI {
         let session = Session(Capture.Frozen(image: image, scale: k,
                                             size: CGSize(width: CGFloat(image.width) / k, height: CGFloat(image.height) / k), windows: []),
                               displayID: 0)
+        session.backgroundWidth = .standard
         session.selectAll()
         if let crop {
             let r = CGRect(x: crop.minX / k, y: crop.minY / k, width: crop.width / k, height: crop.height / k).intersection(session.bounds)

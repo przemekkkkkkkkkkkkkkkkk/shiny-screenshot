@@ -186,6 +186,28 @@ enum ExportSize: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// How much room a background leaves around the shot, set in Settings. Less room shows the shot bigger, so its text stays readable.
+enum BackgroundWidth: String, CaseIterable, Identifiable {
+    case standard = "Standard", narrow = "Narrow", tight = "Tight"
+    var id: Self { self }
+
+    /// Multiplies the style's padding.
+    var paddingScale: CGFloat {
+        switch self {
+        case .standard: 1
+        case .narrow: 0.5
+        case .tight: 0.2
+        }
+    }
+
+    /// Narrow and tight fit the canvas to the shot instead of widening it to a ratio; platform and custom sizes still hold.
+    var keepsRatio: Bool { self == .standard }
+
+    static var saved: BackgroundWidth {
+        UserDefaults.standard.string(forKey: "backgroundWidth").flatMap(BackgroundWidth.init) ?? .standard
+    }
+}
+
 /// Camera moves for the video export, after Shots.so.
 enum Motion: String, Codable, CaseIterable, Identifiable {
     case zoom = "Zoom in", pan = "Pan", parallax = "Parallax", float = "Float", reveal = "Reveal", orbit = "Orbit"

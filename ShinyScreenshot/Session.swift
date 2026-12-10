@@ -96,6 +96,8 @@ final class Session {
     var labelSize: CGFloat = 15 { didSet { editLabel { $0.size = labelSize } } }
     var labelFilled = true { didSet { editLabel { $0.filled = labelFilled } } }
     var style = Style()
+    /// From Settings; the command line keeps the style as written.
+    var backgroundWidth = BackgroundWidth.saved
     /// The background panel's open section.
     var panelSection = StylePanel.Section.fill
     var fillTab = FillTab.library
@@ -373,7 +375,7 @@ final class Session {
         return CGSize(width: max(g.width, h.width), height: g.height + h.gap + h.height)
     }
 
-    var effectivePadding: CGFloat { style.padding }
+    var effectivePadding: CGFloat { style.padding * backgroundWidth.paddingScale }
 
     /// How far the shot runs off the canvas edge, when it bleeds.
     private var bleedDepth: CGFloat {
@@ -386,7 +388,7 @@ final class Session {
         let p = effectivePadding, bleed = bleedDepth
         var c = canvasSize(shot: content, padding: p, ratio: nil)
         if bleed > 0 { c.height -= p + bleed }
-        if let r = style.aspect {
+        if let r = backgroundWidth.keepsRatio || style.customSize != nil || style.platform != nil ? style.aspect : nil {
             if c.width / c.height < r { c.width = c.height * r } else { c.height = c.width / r }
         }
         return snappedSize(c)

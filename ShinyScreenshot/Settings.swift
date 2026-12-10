@@ -134,6 +134,7 @@ struct SettingsView: View {
     @AppStorage("saveFolder") private var folder = URL.desktopDirectory
     @AppStorage("keepInLibrary") private var keepInLibrary = true
     @AppStorage("startingBackground") private var startingBackground = ""
+    @AppStorage("backgroundWidth") private var backgroundWidth = BackgroundWidth.standard
     @State private var openAtLogin = SMAppService.mainApp.status == .enabled
     @State private var autoCheck = Updates.shared.updater.automaticallyChecksForUpdates
     @State private var autoInstall = Updates.shared.updater.automaticallyDownloadsUpdates
@@ -168,6 +169,12 @@ struct SettingsView: View {
                 } label: {
                     Text("Background")
                     Text("Added as soon as the area is set. Esc removes it.")
+                }
+                Picker(selection: $backgroundWidth) {
+                    ForEach(BackgroundWidth.allCases) { Text($0.rawValue).tag($0) }
+                } label: {
+                    Text("Background width")
+                    Text("Narrow and Tight leave less room around the shot, so its text stays readable.")
                 }
             }
 

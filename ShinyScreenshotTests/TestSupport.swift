@@ -62,9 +62,12 @@ enum Fixture {
     /// For state-machine tests that never look at pixels: a screen of any point size backed by a 1-pixel image.
     static func screen(_ w: CGFloat, _ h: CGFloat, scale: CGFloat = 1, windows: [CGRect] = []) -> Session {
         let image = solid(1, 1, CGColor(gray: 0.5, alpha: 1))
-        return Session(Capture.Frozen(image: image, scale: scale, size: CGSize(width: w, height: h),
-                                     windows: windows.map { .init(id: kCGNullWindowID, frame: $0) }),
-                       displayID: 0)
+        let s = Session(Capture.Frozen(image: image, scale: scale, size: CGSize(width: w, height: h),
+                                      windows: windows.map { .init(id: kCGNullWindowID, frame: $0) }),
+                        displayID: 0)
+        // Not whatever this Mac has picked in Settings.
+        s.backgroundWidth = .standard
+        return s
     }
 }
 
