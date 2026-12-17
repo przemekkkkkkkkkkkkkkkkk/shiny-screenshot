@@ -294,6 +294,10 @@ private struct Toolbar: View {
                     DockButton(symbol: "arrow.uturn.backward", help: "Undo  ⌘Z") { s.undo() }
                     if s.video == nil { DockButton(symbol: "pin", help: "Pin above all windows") { act(.pin) } }
                     DockButton(symbol: "square.and.arrow.down", help: "Save to \(Shot.folderName)  ⌘S") { act(.save) }
+                    // Live captures only: a reopened shot or recording isn't on screen to record.
+                    if s.video == nil && s.pasteScale == nil {
+                        DockButton(symbol: "record.circle", help: "Record this area") { act(.record) }
+                    }
                 }
                 island {
                     DockButton(symbol: "rectangle.on.rectangle.angled", title: s.compactToolbar ? nil : "Background",
